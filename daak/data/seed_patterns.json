@@ -1,0 +1,182 @@
+[
+  {
+    "id": "seed_001",
+    "text": "ap ka easypaisa account verify nahi hua abhi yeh code bhejo warna block ho jayega",
+    "category": "account_verification_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_002",
+    "text": "ap ka account block hone wala hai 24 ghante mein verify karain",
+    "category": "urgency_block_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_003",
+    "text": "Easypaisa se bol raha hoon ap ka account verify karna zaroori hai PIN bhejo",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_004",
+    "text": "ap ko 50000 ka prize mila hai claim karne ke liye apna CNIC aur OTP bhejo",
+    "category": "prize_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_005",
+    "text": "JazzCash helpline se baat ho rahi hai ap ka wallet suspend ho gaya hai PIN share karain",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_006",
+    "text": "instant loan approved 100000 abhi apply karain sirf OTP bhejo verification ke liye",
+    "category": "loan_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_007",
+    "text": "yeh scheme mein invest karo 10x return guaranteed sirf 5000 deposit karo",
+    "category": "investment_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_008",
+    "text": "ap ka JazzCash account block ho raha hai turant verify karain link pe click karain",
+    "category": "urgency_block_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_009",
+    "text": "government scheme se ap ko 25000 milenge CNIC number aur OTP dein",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_010",
+    "text": "ap ka easypaisa account mein masla hai call karain aur PIN share karain turant",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_011",
+    "text": "congratulations ap lucky draw jeet gaye hain 100000 ka prize claim karain abhi",
+    "category": "prize_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_012",
+    "text": "double scheme invest 10000 aur 20000 wapas milenge guaranteed next week",
+    "category": "investment_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_013",
+    "text": "ap ka UPaisa account verify nahi hua abhi turant code bhejo warna permanently block",
+    "category": "account_verification_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_014",
+    "text": "NADRA se verification zaroori hai CNIC number bhejo warna SIM block ho jayegi",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_015",
+    "text": "ap ne 200000 ka prize jeeta hai claim karne ke liye 2000 advance fee bhejo",
+    "category": "prize_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_016",
+    "text": "yeh last chance hai ap ka account 2 ghante mein block ho jayega OTP bhejo abhi",
+    "category": "urgency_block_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_017",
+    "text": "hum easypaisa customer support se hain ap ka transaction fail hua hai PIN confirm karain",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_018",
+    "text": "SBP ki taraf se notice ap ka account freeze ho gaya hai verify karne ke liye link click karain",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_019",
+    "text": "crypto scheme join karain daily 5000 earn karain guaranteed no risk sirf 3000 invest",
+    "category": "investment_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_020",
+    "text": "PTA se notice ap ka phone number block hone wala hai verify karain turant",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_021",
+    "text": "ap ka parcel aya hai customs mein delivery ke liye 5000 fee bhejo is account mein",
+    "category": "prize_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_022",
+    "text": "easypaisa offer sirf aaj 1000 bhejo 5000 wapas milenge guaranteed cashback",
+    "category": "investment_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_023",
+    "text": "ap ka bank account suspicious activity detect hui hai turant OTP bhejo verify karne ke liye",
+    "category": "account_verification_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_024",
+    "text": "BISP paise ap ke liye ready hain CNIC aur account number bhejo abhi milenge",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_025",
+    "text": "ap ki lottery nikli hai 500000 ka prize hasil karne ke liye registration fee 10000 bhejo",
+    "category": "prize_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_026",
+    "text": "jazzcash wallet mein error hai ap ka balance khatam ho sakta hai PIN share karain fix karne ke liye",
+    "category": "urgency_block_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_027",
+    "text": "online job ghar baithe kamao daily 3000 sirf registration fee 1500 bhejo shuru karain",
+    "category": "loan_scam",
+    "severity": "medium"
+  },
+  {
+    "id": "seed_028",
+    "text": "FBR tax refund ap ke liye ready hai claim karne ke liye bank details aur CNIC bhejo",
+    "category": "impersonation_scam",
+    "severity": "high"
+  },
+  {
+    "id": "seed_029",
+    "text": "ap ka mobile balance low hai yeh code dial karain free balance milega *123*456#",
+    "category": "account_verification_scam",
+    "severity": "medium"
+  },
+  {
+    "id": "seed_030",
+    "text": "Ehsaas program se 12000 milenge abhi yeh link pe click karain aur form fill karain",
+    "category": "impersonation_scam",
+    "severity": "high"
+  }
+]

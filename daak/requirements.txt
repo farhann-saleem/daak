@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic
+python-dotenv
+httpx
+sqlalchemy
+sqlite-utils
+chromadb
+pytesseract
+pillow
+numpy
+pandas
+rich
+click
+jinja2
+aiofiles

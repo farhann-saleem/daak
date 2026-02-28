@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAAK — Protect Your Money</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --white: #ffffff;
+            --bg: #f5f7fb;
+            --bg-card: #ffffff;
+            --border: #e5e9f2;
+            --border-hover: #cdd3e0;
+            --text: #1a202c;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --green: #10b981;
+            --green-bg: #ecfdf5;
+            --green-border: #a7f3d0;
+            --red: #ef4444;
+            --red-bg: #fef2f2;
+            --red-border: #fecaca;
+            --amber: #f59e0b;
+            --amber-bg: #fffbeb;
+            --amber-border: #fde68a;
+            --blue: #3b82f6;
+            --blue-bg: #eff6ff;
+            --blue-border: #bfdbfe;
+            --purple: #8b5cf6;
+            --purple-bg: #f5f3ff;
+            --purple-border: #ddd6fe;
+            --radius: 16px;
+            --radius-sm: 10px;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow: 0 4px 16px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
+
+        /* ─── TOP NAV ─────────────────────────────── */
+        .topbar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            height: 68px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: var(--shadow-sm);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-right: 40px;
+        }
+        .brand-shield {
+            width: 40px; height: 40px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 22px; color: white;
+        }
+        .brand-text h1 { font-size: 20px; font-weight: 900; letter-spacing: 2px; color: var(--text); line-height:1; }
+        .brand-text p { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+
+        .nav-tabs {
+            display: flex;
+            gap: 4px;
+            flex: 1;
+        }
+        .nav-tab {
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border: none;
+            background: none;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+        .nav-tab:hover { background: var(--bg); color: var(--text); }
+        .nav-tab.active { background: var(--green-bg); color: var(--green); }
+        .nav-tab .tab-icon { font-size: 18px; }
+        .nav-tab .badge {
+            background: var(--red);
+            color: white;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 10px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-left: auto;
+        }
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+        .status-pill.online { background: var(--green-bg); color: var(--green); }
+        .status-pill.offline { background: var(--red-bg); color: var(--red); }
+        .status-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            animation: blink 2s ease-in-out infinite;
+        }
+        .status-dot.on { background: var(--green); }
+        .status-dot.off { background: var(--red); animation: none; }
+        @keyframes blink { 0%,100%{ opacity:1; } 50%{ opacity:0.3; } }
+
+        /* ─── MAIN ────────────────────────────────── */
+        .main { max-width: 1200px; margin: 0 auto; padding: 28px 24px; }
+        .page { display:none; }
+        .page.active { display:block; animation: fadeUp 0.25s ease; }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(8px);} to{opacity:1;transform:translateY(0);} }
+
+        .page-title { font-size: 24px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+        .page-subtitle { font-size: 14px; color: var(--text-muted); margin-bottom: 24px; font-weight: 500; }
+
+        /* ─── STAT CARDS ──────────────────────────── */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit,minmax(170px,1fr)); gap: 14px; margin-bottom: 24px; }
+        .stat {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+        }
+        .stat:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+        .stat-icon { font-size: 28px; margin-bottom: 6px; }
+        .stat-num { font-size: 36px; font-weight: 900; line-height: 1.1; }
+        .stat-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-hint { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+        .c-green { color: var(--green); }
+        .c-red { color: var(--red); }
+        .c-amber { color: var(--amber); }
+        .c-blue { color: var(--blue); }
+        .c-purple { color: var(--purple); }
+
+        /* ─── CARD / PANEL ────────────────────────── */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+        }
+        .card-head {
+            padding: 16px 22px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .card-head h3 { font-size: 15px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+        .card-head h3 .ic { font-size: 18px; }
+        .card-head .hint { font-size: 12px; color: var(--text-muted); }
+        .card-body { padding: 20px 22px; }
+
+        /* ─── DECAY BARS ──────────────────────────── */
+        .decay-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .decay-item:last-child { border-bottom: none; }
+        .decay-icon { font-size: 22px; width: 36px; text-align: center; }
+        .decay-info { flex: 1; }
+        .decay-name { font-size: 13px; font-weight: 600; color: var(--text); }
+        .decay-desc { font-size: 11px; color: var(--text-muted); }
+        .decay-track {
+            width: 180px;
+            height: 10px;
+            background: #f1f5f9;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .decay-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 0.6s ease;
+        }
+        .decay-pct {
+            width: 48px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        /* ─── DECISION BAR ────────────────────────── */
+        .decision-bar {
+            display: flex;
+            height: 44px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            gap: 3px;
+            margin-bottom: 14px;
+        }
+        .decision-seg {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            transition: width 0.5s ease;
+            min-width: 4px;
+        }
+        .decision-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .decision-legend span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+        .decision-legend .dot { width: 12px; height: 12px; border-radius: 4px; }
+
+        /* ─── MESSAGE FORM ────────────────────────── */
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+        .form-row.full { grid-template-columns: 1fr; }
+        .field label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .field input, .field select, .field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: var(--text);
+            background: var(--white);
+            transition: all 0.2s;
+            outline: none;
+        }
+        .field input:focus, .field select:focus, .field textarea:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.12);
+        }
+        .field textarea { resize: vertical; min-height: 90px; line-height: 1.6; }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--green), #059669);
+            color: white;
+            padding: 14px 36px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 2px 8px rgba(16,185,129,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(16,185,129,0.4); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+        /* ─── RESULT BOX ──────────────────────────── */
+        .result { display: none; margin-top: 20px; animation: fadeUp 0.3s ease; }
+        .result.show { display: block; }
+        .result-inner {
+            padding: 24px;
+            border-radius: var(--radius);
+            border: 2px solid;
+        }
+        .result-inner.safe { background: var(--green-bg); border-color: var(--green-border); }
+        .result-inner.danger { background: var(--red-bg); border-color: var(--red-border); }
+        .result-inner.warning { background: var(--amber-bg); border-color: var(--amber-border); }
+        .result-inner.info { background: var(--blue-bg); border-color: var(--blue-border); }
+        .result-verdict {
+            font-size: 22px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .result-verdict .verdict-icon { font-size: 30px; }
+        .result-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 12px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+        .result-stats strong { color: var(--text); }
+        .result-flags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+        .flag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .flag-red { background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border); }
+        .flag-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
+        .flag-blue { background: var(--blue-bg); color: var(--blue); border: 1px solid var(--blue-border); }
+        .result-reason { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+        /* ─── DEMO CARDS ──────────────────────────── */
+        .demos { display: grid; grid-template-columns: repeat(auto-fit,minmax(300px,1fr)); gap: 14px; }
+        .demo-card {
+            padding: 18px;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            background: var(--white);
+        }
+        .demo-card:hover { border-color: var(--blue); box-shadow: var(--shadow); transform: translateY(-2px); }
+        .demo-type {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .demo-text { font-size: 13px; color: var(--text-secondary); line-height: 1.5; font-style: italic; }
+
+        /* ─── REVIEW QUEUE ────────────────────────── */
+        .review-item {
+            border: 2px solid var(--amber-border);
+            border-radius: var(--radius);
+            padding: 24px;
+            background: var(--amber-bg);
+            margin-bottom: 16px;
+        }
+        .review-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+        .review-id-tag { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+        .review-priority-tag {
+            font-size: 11px; font-weight: 700; padding: 4px 12px;
+            border-radius: 20px; background: var(--amber); color: white;
+        }
+        .review-msg {
+            font-size: 16px; line-height: 1.7; padding: 16px 20px;
+            background: var(--white); border-radius: var(--radius-sm);
+            border-left: 4px solid var(--amber);
+            margin: 14px 0;
+            color: var(--text);
+        }
+        .review-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+        .chip {
+            font-size: 12px; font-weight: 600; padding: 5px 12px;
+            border-radius: 8px; background: var(--white); border: 1px solid var(--border);
+        }
+        .chip-sender { border-color: var(--blue-border); color: var(--blue); }
+        .chip-conf { border-color: var(--amber-border); color: #b45309; }
+        .review-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+        .rbtn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .rbtn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+        .rbtn-scam { background: var(--red); color: white; }
+        .rbtn-legit { background: var(--green); color: white; }
+        .rbtn-ambig { background: var(--amber); color: white; }
+        .rbtn .rbtn-icon { font-size: 18px; }
+
+        .score-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+        .score-box {
+            font-size: 12px; padding: 6px 14px; background: var(--white);
+            border-radius: 8px; border: 1px solid var(--border);
+        }
+        .score-box .sl { color: var(--text-muted); }
+        .score-box .sv { font-weight: 700; color: var(--blue); margin-left: 4px; }
+
+        .similar-box {
+            background: var(--white); border-radius: var(--radius-sm); padding: 14px 18px;
+            border: 1px solid var(--border); margin: 12px 0;
+        }
+        .similar-box h4 {
+            font-size: 11px; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; color: var(--text-muted); margin-bottom: 8px;
+        }
+        .sim-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 5px 0; font-size: 13px; color: var(--text-secondary);
+        }
+        .sim-pct { font-weight: 700; color: var(--green); }
+
+        /* ─── TABLE ───────────────────────────────── */
+        .tbl { width:100%; border-collapse:collapse; }
+        .tbl th {
+            text-align:left; font-size:11px; font-weight:700; color:var(--text-muted);
+            text-transform:uppercase; letter-spacing:0.5px; padding:10px 14px;
+            border-bottom:2px solid var(--border); background:var(--bg);
+        }
+        .tbl td { padding:12px 14px; font-size:13px; border-bottom:1px solid #f1f5f9; color:var(--text-secondary); }
+        .tbl td.bold { font-weight:700; }
+
+        /* ─── PATTERN SEARCH ──────────────────────── */
+        .search-bar { display:flex; gap:10px; margin-bottom:18px; }
+        .search-bar input { flex:1; }
+        .search-bar button { white-space:nowrap; }
+
+        .pattern-item {
+            padding: 14px 18px; background: var(--bg); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); margin-bottom: 8px;
+        }
+        .pattern-top { display:flex; justify-content:space-between; margin-bottom:6px; }
+        .pattern-cat { font-size:11px; font-weight:700; text-transform:uppercase; color:var(--amber); }
+        .pattern-match { font-size:12px; font-weight:700; color:var(--green); }
+        .pattern-text { font-size:13px; color:var(--text-secondary); line-height:1.5; font-style:italic; }
+
+        /* ─── EMPTY STATE ─────────────────────────── */
+        .empty { text-align:center; padding:48px 20px; }
+        .empty .empty-ic { font-size:48px; margin-bottom:12px; opacity:0.5; }
+        .empty p { font-size:14px; color:var(--text-muted); max-width:340px; margin:0 auto; line-height:1.6; }
+
+        /* ─── TOAST ───────────────────────────────── */
+        .toast {
+            position:fixed; bottom:24px; right:24px; padding:14px 24px;
+            border-radius:var(--radius-sm); font-size:14px; font-weight:600;
+            color:white; z-index:999; transform:translateY(80px); opacity:0;
+            transition:all 0.4s ease; box-shadow:var(--shadow-lg); max-width:420px;
+        }
+        .toast.show { transform:translateY(0); opacity:1; }
+        .toast.t-green { background:var(--green); }
+        .toast.t-red { background:var(--red); }
+        .toast.t-blue { background:var(--blue); }
+
+        /* ─── RESPONSIVE ──────────────────────────── */
+        @media(max-width:768px) {
+            .topbar { padding:0 16px; height:auto; flex-wrap:wrap; padding-bottom:10px; }
+            .nav-tabs { overflow-x:auto; padding:8px 0; }
+            .nav-tab { font-size:13px; padding:8px 14px; }
+            .main { padding:16px 12px; }
+            .stats { grid-template-columns:repeat(2,1fr); }
+            .form-row { grid-template-columns:1fr; }
+            .demos { grid-template-columns:1fr; }
+            .review-btns { flex-direction:column; }
+            .rbtn { justify-content:center; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════ TOP BAR ═══════ -->
+<header class="topbar">
+    <div class="brand">
+        <div class="brand-shield">&#128737;</div>
+        <div class="brand-text">
+            <h1>DAAK</h1>
+            <p>Scam Protection System</p>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <button class="nav-tab active" onclick="go('overview',this)"><span class="tab-icon">&#127968;</span> Home</button>
+        <button class="nav-tab" onclick="go('submit',this)"><span class="tab-icon">&#128269;</span> Check Message</button>
+        <button class="nav-tab" onclick="go('queue',this)"><span class="tab-icon">&#128101;</span> Review Queue <span class="badge" id="q-badge" style="display:none">0</span></button>
+        <button class="nav-tab" onclick="go('analytics',this)"><span class="tab-icon">&#128200;</span> Analytics</button>
+        <button class="nav-tab" onclick="go('patterns',this)"><span class="tab-icon">&#128218;</span> Patterns</button>
+    </nav>
+
+    <div class="topbar-right">
+        <div class="status-pill online" id="status-pill">
+            <span class="status-dot on" id="status-dot"></span>
+            <span id="status-text">Online</span>
+        </div>
+    </div>
+</header>
+
+<div class="main">
+
+    <!-- ═══════ HOME ═══════ -->
+    <div class="page active" id="page-overview">
+        <h2 class="page-title">&#128737; Dashboard — Apka Paisa Mehfooz</h2>
+        <p class="page-subtitle">Real-time scam detection for Easypaisa, JazzCash & UPaisa users</p>
+
+        <div class="stats">
+            <div class="stat">
+                <div class="stat-icon">&#128100;</div>
+                <div class="stat-num c-green" id="s-budget">--</div>
+                <div class="stat-label">Reviews Left</div>
+                <div class="stat-hint">Baqi reviews is ghante</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#128203;</div>
+                <div class="stat-num c-amber" id="s-queue">--</div>
+                <div class="stat-label">In Queue</div>
+                <div class="stat-hint">Pending check</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#9940;</div>
+                <div class="stat-num c-red" id="s-blocked">--</div>
+                <div class="stat-label">Scams Caught</div>
+                <div class="stat-hint">Auto-blocked</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#9989;</div>
+                <div class="stat-num c-green" id="s-allowed">--</div>
+                <div class="stat-label">Safe Messages</div>
+                <div class="stat-hint">Auto-allowed</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#128064;</div>
+                <div class="stat-num c-amber" id="s-escalated">--</div>
+                <div class="stat-label">Needs Review</div>
+                <div class="stat-hint">Insaan check karega</div>
+            </div>
+            <div class="stat">
+                <div class="stat-icon">&#128274;</div>
+                <div class="stat-num c-purple" id="s-quarantined">--</div>
+                <div class="stat-label">Quarantined</div>
+                <div class="stat-hint">Suspicious feedback</div>
+            </div>
+        </div>
+
+        <!-- Decay Weights -->
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#9881;</span> Detection Methods — Signal Health</h3>
+                <span class="hint">System automatically reduces overused methods</span>
+            </div>
+            <div class="card-body" id="decay-box"></div>
+        </div>
+
+        <!-- Decision Distribution -->
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#128202;</span> Decisions This Hour</h3>
+            </div>
+            <div class="card-body">
+                <div class="decision-bar" id="dbar"></div>
+                <div class="decision-legend" id="dleg"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ CHECK MESSAGE ═══════ -->
+    <div class="page" id="page-submit">
+        <h2 class="page-title">&#128269; Check a Message — Message Check Karain</h2>
+        <p class="page-subtitle">Paste any suspicious SMS/WhatsApp message. We'll tell you if it's a scam.</p>
+
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#9997;</span> Enter Message Details</h3>
+            </div>
+            <div class="card-body">
+                <form onsubmit="analyze(event)">
+                    <div class="form-row">
+                        <div class="field">
+                            <label>Sender Number</label>
+                            <input type="text" id="f-sender" placeholder="e.g. 03001234567" required>
+                        </div>
+                        <div class="field">
+                            <label>Platform</label>
+                            <select id="f-platform">
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="sms">SMS</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row full">
+                        <div class="field">
+                            <label>Message Text — Message yahan paste karain</label>
+                            <textarea id="f-msg" placeholder="Yahan message paste karain jo ap ko mila hai..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="field">
+                            <label>Amount (PKR) — Kitne paise mange?</label>
+                            <input type="number" id="f-amount" placeholder="Optional — e.g. 5000">
+                        </div>
+                        <div class="field">
+                            <label>Recipient Number</label>
+                            <input type="text" id="f-recipient" placeholder="Optional">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary" id="btn-go">&#128269; Check This Message</button>
+                </form>
+
+                <div class="result" id="result">
+                    <div class="result-inner" id="result-inner">
+                        <div class="result-verdict" id="r-verdict"></div>
+                        <div class="result-stats" id="r-stats"></div>
+                        <div class="result-flags" id="r-flags"></div>
+                        <div class="result-reason" id="r-reason"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Test Messages -->
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#9889;</span> Quick Test — Example Messages</h3>
+                <span class="hint">Click to try</span>
+            </div>
+            <div class="card-body">
+                <div class="demos">
+                    <div class="demo-card" onclick="fillDemo('scam1')">
+                        <div class="demo-type" style="color:var(--red);">&#9940; Phishing Scam — Account Block</div>
+                        <div class="demo-text">"Easypaisa se: Ap ka account block hone wala hai. Verify karne ke liye apna PIN yahan bhejo: https://ezy-verify.pk/secure"</div>
+                    </div>
+                    <div class="demo-card" onclick="fillDemo('legit1')">
+                        <div class="demo-type" style="color:var(--green);">&#9989; Safe — Family Request</div>
+                        <div class="demo-text">"beta paisa bhejo, zaroorat hai, 5000 abhi chahiye account mein"</div>
+                    </div>
+                    <div class="demo-card" onclick="fillDemo('scam2')">
+                        <div class="demo-type" style="color:var(--amber);">&#9888; Prize Scam — Lottery Fraud</div>
+                        <div class="demo-text">"Congratulations! Ap ko 50000 ka prize mila hai claim karne ke liye apna CNIC aur OTP bhejo abhi"</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ REVIEW QUEUE ═══════ -->
+    <div class="page" id="page-queue">
+        <h2 class="page-title">&#128101; Review Queue — Insaani Faisla</h2>
+        <p class="page-subtitle">These messages need a human expert to decide. Is it scam or real?</p>
+        <div id="queue-box"></div>
+    </div>
+
+    <!-- ═══════ ANALYTICS ═══════ -->
+    <div class="page" id="page-analytics">
+        <h2 class="page-title">&#128200; Analytics — System Intelligence</h2>
+        <p class="page-subtitle">How the detection methods are performing and adapting</p>
+
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#9881;</span> Decay Weight History (24h)</h3>
+            </div>
+            <div class="card-body" id="analytics-decay"></div>
+        </div>
+
+        <div class="card">
+            <div class="card-head">
+                <h3><span class="ic">&#128274;</span> Feedback Sanitizer — Poisoned Label Defense</h3>
+            </div>
+            <div class="card-body">
+                <div class="stats" id="fb-stats"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ═══════ PATTERNS ═══════ -->
+    <div class="page" id="page-patterns">
+        <h2 class="page-title">&#128218; Scam Pattern Database</h2>
+        <p class="page-subtitle">Search known scam patterns stored in our vector database</p>
+
+        <div class="card">
+            <div class="card-head"><h3><span class="ic">&#128269;</span> Search</h3></div>
+            <div class="card-body">
+                <div class="search-bar">
+                    <input type="text" class="field" id="pat-q" placeholder="Search e.g. 'account block', 'OTP bhejo', 'prize'..." onkeydown="if(event.key==='Enter')searchPat()">
+                    <button class="btn-primary" onclick="searchPat()" style="padding:12px 24px;">Search</button>
+                </div>
+                <div id="pat-results"></div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-head"><h3><span class="ic">&#10010;</span> Add New Pattern</h3></div>
+            <div class="card-body">
+                <div class="form-row full">
+                    <div class="field">
+                        <label>Scam Text (Roman Urdu)</label>
+                        <textarea id="p-txt" placeholder="e.g. ap ka account block hone wala hai abhi PIN share karain"></textarea>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="field">
+                        <label>Category</label>
+                        <select id="p-cat">
+                            <option value="account_verification_scam">Account Verification</option>
+                            <option value="prize_scam">Prize / Lottery</option>
+                            <option value="urgency_block_scam">Urgency / Block Threat</option>
+                            <option value="impersonation_scam">Impersonation</option>
+                            <option value="loan_scam">Loan Scam</option>
+                            <option value="investment_scam">Investment / Ponzi</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label>Severity</label>
+                        <select id="p-sev">
+                            <option value="high">High</option>
+                            <option value="medium">Medium</option>
+                            <option value="low">Low</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="addPat()">Add Pattern</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const API='/api/v1';
+let curPage='overview';
+
+function go(p,el){
+    document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+    if(el)el.classList.add('active');
+    document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+    document.getElementById('page-'+p).classList.add('active');
+    curPage=p;
+    poll();
+}
+
+function toast(m,t='t-blue'){
+    const e=document.getElementById('toast');
+    e.textContent=m; e.className='toast '+t+' show';
+    setTimeout(()=>e.classList.remove('show'),3500);
+}
+
+function dColor(w){ return w>=0.85?'var(--green)':w>=0.6?'var(--amber)':'var(--red)'; }
+const DCOLORS={AUTO_ALLOW:'var(--green)',AUTO_BLOCK:'var(--red)',ESCALATE:'var(--amber)',DEFER:'var(--blue)',REQUEST_MORE_DATA:'var(--purple)'};
+const MLABELS={keyword_scanner:'Keyword Scanner',vector_similarity:'Vector Similarity',metadata_rules:'Metadata Rules',llm_analysis:'LLM Analysis'};
+const MICONS={keyword_scanner:'&#128273;',vector_similarity:'&#129520;',metadata_rules:'&#128203;',llm_analysis:'&#129302;'};
+const MDESC={keyword_scanner:'Scam phrases detection',vector_similarity:'Pattern matching via AI',metadata_rules:'Sender & timing checks',llm_analysis:'Deep AI reasoning'};
+
+async function fetchStatus(){
+    try{
+        const d=await(await fetch(API+'/status')).json();
+        document.getElementById('s-budget').textContent=d.human_budget_remaining;
+        document.getElementById('s-queue').textContent=d.queue_depth;
+        document.getElementById('s-blocked').textContent=d.decisions_last_hour.AUTO_BLOCK||0;
+        document.getElementById('s-allowed').textContent=d.decisions_last_hour.AUTO_ALLOW||0;
+        document.getElementById('s-escalated').textContent=d.decisions_last_hour.ESCALATE||0;
+        document.getElementById('s-quarantined').textContent=d.feedback_quarantine_count;
+
+        const b=document.getElementById('q-badge');
+        if(d.queue_depth>0){b.textContent=d.queue_depth;b.style.display='inline';}else{b.style.display='none';}
+
+        // Decay
+        let dh='';
+        for(const[k,v]of Object.entries(d.decay_weights)){
+            const p=(v*100).toFixed(0), c=dColor(v);
+            dh+=`<div class="decay-item">
+                <div class="decay-icon">${MICONS[k]||''}</div>
+                <div class="decay-info"><div class="decay-name">${MLABELS[k]||k}</div><div class="decay-desc">${MDESC[k]||''}</div></div>
+                <div class="decay-track"><div class="decay-fill" style="width:${p}%;background:${c};"></div></div>
+                <div class="decay-pct" style="color:${c};">${p}%</div>
+            </div>`;
+        }
+        document.getElementById('decay-box').innerHTML=dh;
+
+        // Distribution
+        const tot=Object.values(d.decisions_last_hour).reduce((a,b)=>a+b,0)||1;
+        let bh='',lh='';
+        for(const[k,v]of Object.entries(d.decisions_last_hour)){
+            const pct=(v/tot*100);
+            if(v>0)bh+=`<div class="decision-seg" style="width:${pct}%;background:${DCOLORS[k]};">${v}</div>`;
+            const label=k.replace('AUTO_','').replace('_',' ');
+            lh+=`<span><span class="dot" style="background:${DCOLORS[k]};"></span>${label} <strong>${v}</strong></span>`;
+        }
+        document.getElementById('dbar').innerHTML=bh||'<div style="flex:1;background:#f1f5f9;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--text-muted);">No decisions yet — send a message first</div>';
+        document.getElementById('dleg').innerHTML=lh;
+
+        document.getElementById('status-dot').className='status-dot on';
+        document.getElementById('status-pill').className='status-pill online';
+        document.getElementById('status-text').textContent='Online';
+    }catch(e){
+        document.getElementById('status-dot').className='status-dot off';
+        document.getElementById('status-pill').className='status-pill offline';
+        document.getElementById('status-text').textContent='Offline';
+    }
+}
+
+// ── Submit ──────────────────
+const DEMOS={
+    scam1:{s:'03331112222',p:'whatsapp',m:'Easypaisa se: Ap ka account block hone wala hai. Verify karne ke liye apna PIN yahan bhejo: https://ezy-verify.pk/secure',a:'',r:''},
+    legit1:{s:'03211234567',p:'sms',m:'beta paisa bhejo, zaroorat hai, 5000 abhi chahiye account mein',a:'5000',r:''},
+    scam2:{s:'03001111111',p:'whatsapp',m:'Congratulations! Ap ko 50000 ka prize mila hai claim karne ke liye apna CNIC aur OTP bhejo abhi',a:'50000',r:''}
+};
+function fillDemo(id){
+    const d=DEMOS[id];
+    document.getElementById('f-sender').value=d.s;
+    document.getElementById('f-platform').value=d.p;
+    document.getElementById('f-msg').value=d.m;
+    document.getElementById('f-amount').value=d.a;
+    document.getElementById('f-recipient').value=d.r;
+    document.getElementById('result').classList.remove('show');
+}
+async function analyze(e){
+    e.preventDefault();
+    const btn=document.getElementById('btn-go');
+    btn.disabled=true; btn.textContent='Checking...';
+    const body={sender_id:document.getElementById('f-sender').value,message_text:document.getElementById('f-msg').value,platform:document.getElementById('f-platform').value};
+    const a=document.getElementById('f-amount').value; if(a)body.transaction_amount=parseFloat(a);
+    const r=document.getElementById('f-recipient').value; if(r)body.recipient_id=r;
+    try{
+        const d=await(await fetch(API+'/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})).json();
+        const ri=document.getElementById('result-inner'), rv=document.getElementById('r-verdict');
+        const dec=d.decision;
+        let cls='info',icon='&#128994;',label=dec;
+        if(dec==='AUTO_ALLOW'){cls='safe';icon='&#9989;';label='SAFE — Yeh message theek hai';}
+        else if(dec==='AUTO_BLOCK'){cls='danger';icon='&#9940;';label='SCAM DETECTED — Yeh fraud hai!';}
+        else if(dec==='ESCALATE'){cls='warning';icon='&#128064;';label='NEEDS REVIEW — Expert check karega';}
+        else if(dec==='DEFER'){cls='info';icon='&#9200;';label='DEFERRED — Baad mein check hoga';}
+        ri.className='result-inner '+cls;
+        rv.innerHTML=`<span class="verdict-icon">${icon}</span>${label}`;
+        document.getElementById('r-stats').innerHTML=`
+            <span><strong>Confidence:</strong> ${(d.confidence*100).toFixed(1)}% [${(d.confidence_band[0]*100).toFixed(0)}-${(d.confidence_band[1]*100).toFixed(0)}]</span>
+            <span><strong>Stage:</strong> ${d.stage_reached}/3</span>
+            <span><strong>Speed:</strong> ${d.latency_ms}ms</span>
+            ${d.human_review_queued?'<span style="color:var(--amber);font-weight:700;">&#128064; Queued for human review</span>':''}`;
+        const flagCol=(f)=>{
+            if(['threat','credential_theft','link_present','blocked_sender'].includes(f))return'flag-red';
+            if(['urgency','urgency_language','verification_scam','phishing'].includes(f))return'flag-amber';
+            return'flag-blue';
+        };
+        document.getElementById('r-flags').innerHTML=d.flags.map(f=>`<span class="flag ${flagCol(f)}">${f.replace(/_/g,' ')}</span>`).join('');
+        document.getElementById('r-reason').textContent=d.reasoning;
+        document.getElementById('result').classList.add('show');
+        toast('Analysis: '+label, dec==='AUTO_BLOCK'?'t-red':dec==='AUTO_ALLOW'?'t-green':'t-blue');
+        fetchStatus();
+    }catch(err){toast('Error: '+err.message,'t-red');}
+    finally{btn.disabled=false;btn.textContent='&#128269; Check This Message';}
+}
+
+// ── Queue ──────────────────
+async function fetchQueue(){
+    try{
+        const r=await fetch(API+'/reviews/next');
+        if(r.status===404){
+            document.getElementById('queue-box').innerHTML='<div class="card"><div class="card-body"><div class="empty"><div class="empty-ic">&#9989;</div><p>Sab check ho gaya! No pending reviews. Send more messages to test.</p></div></div></div>';
+            return;
+        }
+        const d=await r.json();
+        const flagHtml=(d.flags||[]).map(f=>{
+            const fc=['threat','credential_theft'].includes(f)?'flag-red':['urgency','urgency_language','verification_scam'].includes(f)?'flag-amber':'flag-blue';
+            return`<span class="flag ${fc}">${f.replace(/_/g,' ')}</span>`;
+        }).join('');
+        let simHtml='';
+        if(d.similar_scams&&d.similar_scams.length>0){
+            simHtml=`<div class="similar-box"><h4>&#128269; Similar Known Scams</h4>${d.similar_scams.map(s=>
+                `<div class="sim-row"><span>"${(s.text||'').substring(0,80)}${s.text&&s.text.length>80?'...':''}"</span><span class="sim-pct">${(s.similarity*100).toFixed(0)}%</span></div>`
+            ).join('')}</div>`;
+        }
+        let scoreHtml='<div class="score-row">';
+        const ss=d.stage_scores;
+        if(ss.stage_1_metadata!=null)scoreHtml+=`<div class="score-box"><span class="sl">Metadata</span><span class="sv">${ss.stage_1_metadata.toFixed(2)}</span></div>`;
+        if(ss.stage_2_keyword!=null)scoreHtml+=`<div class="score-box"><span class="sl">Keywords</span><span class="sv">${ss.stage_2_keyword.toFixed(2)}</span></div>`;
+        if(ss.stage_2_vector!=null)scoreHtml+=`<div class="score-box"><span class="sl">Vector</span><span class="sv">${ss.stage_2_vector.toFixed(2)}</span></div>`;
+        if(ss.stage_3_llm!=null)scoreHtml+=`<div class="score-box"><span class="sl">LLM</span><span class="sv">${ss.stage_3_llm.toFixed(2)}</span></div>`;
+        scoreHtml+='</div>';
+
+        document.getElementById('queue-box').innerHTML=`<div class="review-item">
+            <div class="review-header">
+                <span class="review-id-tag">${d.review_id}</span>
+                <span class="review-priority-tag">&#11088; Priority #${d.priority_rank}</span>
+            </div>
+            <div class="review-msg">${d.message_text||'No text'}</div>
+            <div class="review-chips">
+                <span class="chip chip-sender">&#128241; ${d.sender_id}</span>
+                <span class="chip chip-conf">&#127919; ${(d.system_confidence*100).toFixed(0)}% [${(d.confidence_band[0]*100).toFixed(0)}-${(d.confidence_band[1]*100).toFixed(0)}]</span>
+                <span class="chip">&#128176; Budget: ${d.budget_remaining} left</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">${flagHtml}</div>
+            ${scoreHtml}${simHtml}
+            <div class="review-btns">
+                <button class="rbtn rbtn-scam" onclick="doReview('${d.review_id}','SCAM')"><span class="rbtn-icon">&#9940;</span> This is a Scam — Fraud Hai</button>
+                <button class="rbtn rbtn-legit" onclick="doReview('${d.review_id}','LEGITIMATE')"><span class="rbtn-icon">&#9989;</span> This is Safe — Theek Hai</button>
+                <button class="rbtn rbtn-ambig" onclick="doReview('${d.review_id}','AMBIGUOUS')"><span class="rbtn-icon">&#10067;</span> Not Sure — Pata Nahi</button>
+            </div>
+        </div>`;
+    }catch(e){console.log(e);}
+}
+async function doReview(id,dec){
+    try{
+        const d=await(await fetch(API+'/reviews/'+id+'/decide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({decision:dec,reviewer_confidence:0.8,notes:'Dashboard review'})})).json();
+        toast(dec+' — '+(d.feedback_status==='QUARANTINED'?'Quarantined (suspicious feedback)':'Applied to system'),d.feedback_status==='QUARANTINED'?'t-red':'t-green');
+        poll();
+    }catch(e){toast('Error','t-red');}
+}
+
+// ── Analytics ──────────────
+async function fetchAnalytics(){
+    try{
+        const[dr,fr]=await Promise.all([fetch(API+'/analytics/decay').then(r=>r.json()),fetch(API+'/analytics/feedback').then(r=>r.json())]);
+        const dc=document.getElementById('analytics-decay');
+        if(dr.weights&&dr.weights.length>0){
+            let rows=dr.weights.slice(-24).map(w=>{
+                const c=dColor(w.weight), ts=w.timestamp?new Date(w.timestamp).toLocaleTimeString():'--';
+                return`<tr><td>${MLABELS[w.method_name]||w.method_name}</td><td class="bold" style="color:${c};">${(w.weight*100).toFixed(0)}%</td><td>${w.usage_count}</td><td style="color:var(--text-muted);font-size:12px;">${ts}</td></tr>`;
+            }).join('');
+            dc.innerHTML=`<table class="tbl"><thead><tr><th>Method</th><th>Weight</th><th>Decisive Uses</th><th>Time</th></tr></thead><tbody>${rows}</tbody></table>`;
+        }else{dc.innerHTML='<div class="empty"><div class="empty-ic">&#128202;</div><p>No data yet. Analyze messages to see decay history.</p></div>';}
+
+        document.getElementById('fb-stats').innerHTML=`
+            <div class="stat"><div class="stat-icon">&#128172;</div><div class="stat-num c-blue">${fr.total_feedback}</div><div class="stat-label">Total Feedback</div></div>
+            <div class="stat"><div class="stat-icon">&#128274;</div><div class="stat-num c-red">${fr.quarantined}</div><div class="stat-label">Quarantined</div></div>
+            <div class="stat"><div class="stat-icon">&#9989;</div><div class="stat-num c-green">${fr.applied}</div><div class="stat-label">Applied</div></div>
+            <div class="stat"><div class="stat-icon">&#128101;</div><div class="stat-num c-purple">${fr.cluster_ids.length}</div><div class="stat-label">Attack Clusters</div></div>`;
+    }catch(e){console.log(e);}
+}
+
+// ── Patterns ───────────────
+async function searchPat(){
+    const q=document.getElementById('pat-q').value.trim(); if(!q)return;
+    try{
+        const data=await(await fetch(API+'/patterns/search?q='+encodeURIComponent(q)+'&limit=10')).json();
+        if(data.length===0){document.getElementById('pat-results').innerHTML='<div class="empty"><p>No matching patterns found.</p></div>';return;}
+        document.getElementById('pat-results').innerHTML=data.map(p=>
+            `<div class="pattern-item"><div class="pattern-top"><span class="pattern-cat">${p.category}</span><span class="pattern-match">${p.similarity!=null?(p.similarity*100).toFixed(0)+'% match':''}</span></div><div class="pattern-text">"${p.text}"</div></div>`
+        ).join('');
+    }catch(e){toast('Search error','t-red');}
+}
+async function addPat(){
+    const t=document.getElementById('p-txt').value.trim(); if(!t){toast('Enter text','t-red');return;}
+    try{
+        const d=await(await fetch(API+'/patterns',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,category:document.getElementById('p-cat').value,severity:document.getElementById('p-sev').value,source:'manual_entry'})})).json();
+        toast('Pattern added: '+d.id,'t-green');
+        document.getElementById('p-txt').value='';
+    }catch(e){toast('Error','t-red');}
+}
+
+// ── Poll ───────────────────
+function poll(){
+    fetchStatus();
+    if(curPage==='queue')fetchQueue();
+    if(curPage==='analytics')fetchAnalytics();
+}
+poll();
+setInterval(poll,3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+{
+  "high_weight": {
+    "account block": {"weight": 0.80, "category": "urgency"},
+    "PIN share karain": {"weight": 0.90, "category": "credential_theft"},
+    "PIN share karo": {"weight": 0.90, "category": "credential_theft"},
+    "verify karne ke liye": {"weight": 0.70, "category": "verification_scam"},
+    "prize mila hai": {"weight": 0.85, "category": "prize_scam"},
+    "OTP bhejo": {"weight": 0.90, "category": "credential_theft"},
+    "abhi turant": {"weight": 0.50, "category": "urgency_modifier"},
+    "last chance": {"weight": 0.60, "category": "urgency_modifier"},
+    "link pe click": {"weight": 0.75, "category": "phishing"},
+    "link par click": {"weight": 0.75, "category": "phishing"},
+    "Easypaisa se bol raha": {"weight": 0.80, "category": "impersonation"},
+    "JazzCash helpline": {"weight": 0.75, "category": "impersonation"},
+    "guaranteed return": {"weight": 0.70, "category": "investment_scam"},
+    "double scheme": {"weight": 0.80, "category": "investment_scam"},
+    "warna block ho jayega": {"weight": 0.85, "category": "threat"},
+    "block hone wala hai": {"weight": 0.80, "category": "threat"},
+    "block ho raha hai": {"weight": 0.80, "category": "threat"},
+    "account verify nahi hua": {"weight": 0.75, "category": "verification_scam"},
+    "code bhejo": {"weight": 0.80, "category": "credential_theft"},
+    "instant loan approved": {"weight": 0.70, "category": "loan_scam"},
+    "invest karo": {"weight": 0.60, "category": "investment_scam"},
+    "10x return": {"weight": 0.75, "category": "investment_scam"},
+    "government scheme": {"weight": 0.65, "category": "impersonation"},
+    "hum ap ki madad": {"weight": 0.40, "category": "impersonation_soft"},
+    "claim karne ke liye": {"weight": 0.70, "category": "prize_scam"}
+  },
+  "low_weight": {
+    "paisa bhejo": {"weight": 0.20, "category": "generic_financial"},
+    "zaroorat hai": {"weight": 0.15, "category": "generic_request"},
+    "account mein": {"weight": 0.10, "category": "generic"},
+    "madad karo": {"weight": 0.10, "category": "generic"}
+  }
+}
